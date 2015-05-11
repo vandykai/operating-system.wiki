@@ -20,3 +20,27 @@
     `RESB 3`  
     C中每次赋值都至少要消耗3个字节，所以直接在声明语句中进行初始化花费的字节数就较多。  
     所以说，就像在汇编语言中用DB指令代替RESB指令那样，在C语言中也有类似的指示方法，那就是在声明时加上static。
+*   寄存器含义中英对照:  
+```
+    AX---accumulator, 累加寄存器  
+    CX---counter, 计数寄存器  
+    DX---data, 数据寄存器  
+    BX---base, 基址寄存器  
+    SP---stack pointer, 栈指针寄存器  
+    BP---base pointer, 基址指针寄存器  
+    SI---source index, 源变址寄存器  
+    DI---destination index, 目的变址寄存器  
+    //其中上面的四个寄存器可分为_h, _l 两个高低位寄存器使用，下面的四个不能分为高位和地位两个寄存器使用
+
+    //段寄存器
+    ES---extra segment, 附加段寄存器   
+    CS---code segment, 代码段寄存器  
+    SS---stack segment, 栈段寄存器  
+    DS---data segment, 数据段寄存器  
+    FS---segment part2, 没有名称
+    GS---segment part3, 没有名称
+```
+*   可以用寄存器来指定内存地址，如MOV [BX], AX, MOV AL, BYTE [SI] 但是可用作此用途的寄存器非常有限，只有BX、BP、SI、DI这几个。
+*   MOV指令有一个规则，那就是源数据和目的数据必须位数相同，所以MOV AL, BYTE [SI] 与 MOV AL, [SI]等价。
+*   ORG指令指定程序装载在内存中的哪个地址
+*   0x00007c00-0x00007dff 是启动区内容的装载地址，所以要写启动区的程序的话，要在开头加上一句 ORG 0X7c00
