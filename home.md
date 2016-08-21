@@ -1,1 +1,1 @@
-Welcome to the operation_system wiki!
+Welcome to the operation-system wiki!
